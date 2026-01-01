@@ -19,7 +19,7 @@
   "devDependencies": {
     "@fontsource/poppins": "^5.2.5",
     "@netlify/plugin-lighthouse": "^6.0.4",
-    "@playwright/test": "^1.52.0",
+    "@playwright/test": "^1.57.0",
     "@tailwindcss/typography": "0.5.19",
     "@tailwindcss/vite": "^4.1.17",
     "@types/node": "^22.13.8",
