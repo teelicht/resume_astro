@@ -125,5 +125,5 @@ strings:
 about: |
   I am a product and technology leader focused on building agile teams that deliver sustainable customer value. As Chief Product Owner at REWE International IT, I lead a unit of 30+ people responsible for our eCommerce software stack, managing product strategy, development, and budget.
 
-  My approach is deeply rooted in agile principles, but I emphasize practical application over dogma. I utilize scaling frameworks and Flight Levels to manage dependencies and empower teams. My goal is to create clear systems that allow people to do their best work.
+  My approach is deeply rooted in agile principles, but I emphasize practical application over dogma. I utilize scaling frameworks and Flight Levels to manage dependencies and empower teams. My goal is to create a work environment that allows people to do their best work.
 ---

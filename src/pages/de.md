@@ -125,5 +125,5 @@ strings:
 about: |
   Als Führungskraft für Produkt und Technologie konzentriere ich mich auf den Aufbau leistungsstarker, agiler Teams, die erstklassige Kundenerlebnisse schaffen. Bei REWE International IT leite ich als Chief Product Owner eine Einheit von über 30 Personen und verantworte den eCommerce-Software-Stack – von der Produktstrategie über die Entwicklung bis hin zur vollen Budgethoheit.
 
-  Mein Ansatz basiert auf agilen Prinzipien, wobei mir die praktische Anwendung wichtiger ist als starre Dogmen. Ich nutze Skalierungsframeworks und und Flight Levels, um komplexe Abhängigkeiten zu steuern und die Eigenverantwortung der Teams zu stärken. Mein Antrieb ist es, klare und nachhaltige Systeme zu schaffen, in denen Menschen ihr volles Potenzial entfalten und echten Kundennutzen stiften können.
+  Mein Ansatz basiert auf agilen Prinzipien, wobei mir die praktische Anwendung wichtiger ist als starre Dogmen. Ich nutze Skalierungsframeworks und und Flight Levels, um komplexe Abhängigkeiten zu steuern und die Eigenverantwortung der Teams zu stärken. Mein Antrieb ist es, ein Arbeitsumfeld zu schaffen, in denen Menschen ihr volles Potenzial entfalten und echten Kundennutzen stiften können.
 ---
