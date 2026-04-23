@@ -34,7 +34,7 @@
   "dependencies": {
     "@astrojs/check": "^0.9.4",
     "@iconify-json/mdi": "^1.2.3",
-    "astro": "^5.7.10",
+    "astro": "^5.16.6",
     "astro-icon": "^1.1.5",
     "marked": "^17.0.1",
     "playwright": "^1.56.1"
