@@ -5,7 +5,7 @@ pdfLink: /resume_thomas-lichtenecker.pdf
 lang: en
 
 name: Thomas Lichtenecker
-role: Product & Technology Leader
+role: Digital Product & Technology Leader
 
 facts:
   birth: 1981-08-19
