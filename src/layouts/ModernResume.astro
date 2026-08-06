@@ -5,75 +5,13 @@ import "../styles.css";
 import LanguageSwitcher from "../components/LanguageSwitcher.astro";
 import TimelineItem from "../components/TimelineItem.astro";
 import SkillList from "../components/SkillList.astro";
-import LanguageBar from "../components/LanguageBar.astro";
 import { Icon } from "astro-icon/components";
 import { marked } from "marked";
-
-interface Props {
-  frontmatter: {
-    title: string;
-    name: string;
-    role: string;
-    pdfLink: string;
-    about?: string;
-    lang?: "en" | "de";
-    socials: {
-      name: string;
-      url: string;
-      icon: string;
-    }[];
-    facts: {
-      email: string;
-      phone?: string;
-      location: string;
-      nationality: string;
-      birth: string;
-      website?: string;
-    };
-    competencies: {
-      leadership: string[];
-      technology: string[];
-    };
-    languages: {
-      language: string;
-      level: string;
-      percent: number;
-    }[];
-    leadershipPillars?: {
-      title: string;
-      description: string;
-    }[];
-    experience?: {
-      title: string;
-      company: string;
-      date: string;
-      description: string;
-    }[];
-    education?: {
-      title: string;
-      institution: string;
-      date: string;
-      description?: string;
-    }[];
-    strings: {
-      facts: string;
-      download: string;
-      downloadPdf: string;
-      competencies: string;
-      leadership: string;
-      technology: string;
-      languages: string;
-      leadershipPillarsTitle: string;
-      aboutTitle: string;
-      workExperience: string;
-      education: string;
-    };
-  };
-}
+import type { ResumeFrontmatter } from "../types/resume";
 
 const PDF_VIEW = import.meta.env.PUBLIC_PDF_VIEW === "true";
 const FORCE_THEME = import.meta.env.FORCE_THEME || "";
-const { frontmatter } = Astro.props;
+const { frontmatter } = Astro.props as { frontmatter: ResumeFrontmatter };
 const {
   name,
   role,
@@ -254,11 +192,10 @@ const contactMe = socials.find(
             <div class="space-y-3">
               {
                 languages.map((lang) => (
-                  <LanguageBar
-                    language={lang.language}
-                    level={lang.level}
-                    percent={lang.percent}
-                  />
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="font-medium text-slate-700">{lang.language}</span>
+                    <span class="text-slate-500">{lang.level}</span>
+                  </div>
                 ))
               }
             </div>
