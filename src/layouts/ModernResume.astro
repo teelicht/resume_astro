@@ -5,9 +5,8 @@ import "../styles.css";
 import ResumeMasthead from "../components/ResumeMasthead.astro";
 import ProfileSummary from "../components/ProfileSummary.astro";
 import LeadershipModel from "../components/LeadershipModel.astro";
-import TimelineItem from "../components/TimelineItem.astro";
-import { Icon } from "astro-icon/components";
-import { marked } from "marked";
+import ExperienceEntry from "../components/ExperienceEntry.astro";
+import EducationList from "../components/EducationList.astro";
 import type { ResumeFrontmatter } from "../types/resume";
 
 const PDF_VIEW = import.meta.env.PUBLIC_PDF_VIEW === "true";
@@ -45,61 +44,21 @@ const { name, experience, education, strings, lang = "en" } = frontmatter;
 
             {
               experience && experience.length > 0 && (
-                <section>
-                  <h2 class="section-title">
-                    <span class="section-icon section-icon-leadership">
-                      <Icon name="mdi:briefcase" class="h-5 w-5" />
-                    </span>
-                    {strings.workExperience}
-                  </h2>
-
-                  <div class="experience-timeline">
-                    {experience.map((job, index) => (
-                      <TimelineItem
-                        title={job.title}
-                        company={job.company}
-                        date={job.date}
-                        current={index === 0}
-                      >
-                        <div
-                          class="prose prose-sm prose-slate max-w-none"
-                          set:html={marked.parse(job.description)}
-                        />
-                      </TimelineItem>
-                    ))}
-                  </div>
-                </section>
-              )
-            }
-
-            {
-              education && education.length > 0 && (
-                <section>
-                  <h2 class="section-title">
-                    <span class="section-icon section-icon-product">
-                      <Icon name="mdi:school" class="h-5 w-5" />
-                    </span>
-                    {strings.education}
-                  </h2>
-                  <div class="content-panel education-panel">
-                    {education.map((edu, index) => (
-                      <>
-                        {index > 0 && <div class="education-divider" />}
-                        <div class="education-row">
-                          <div>
-                            <h3>{edu.title}</h3>
-                            <div class="education-meta">{edu.institution}</div>
-                            {edu.description && (
-                              <p class="education-description">
-                                {edu.description}
-                              </p>
-                            )}
-                          </div>
-                          <span class="education-date">{edu.date}</span>
-                        </div>
-                      </>
-                    ))}
-                  </div>
+                <section
+                  class:list={[
+                    "experience-section",
+                    { "pdf-break-before": PDF_VIEW },
+                  ]}
+                >
+                  <h2>{strings.workExperience}</h2>
+                  {experience.map((item, index) => (
+                    <ExperienceEntry
+                      item={item}
+                      scopeLabel={strings.scope}
+                      pageBreakBefore={PDF_VIEW && (index === 2 || index === 5)}
+                    />
+                  ))}
+                  <EducationList items={education} title={strings.education} />
                 </section>
               )
             }
@@ -140,89 +99,14 @@ const { name, experience, education, strings, lang = "en" } = frontmatter;
     min-width: 0;
   }
 
-  .content-panel {
-    border-top: 1px solid #d8e0e9;
-    padding-top: 1rem;
-  }
-
-  .content-panel h2,
-  .section-title {
-    margin: 0 0 1rem;
-    color: #111827;
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: normal;
-  }
-
-  .section-title {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .section-icon {
-    display: inline-flex;
-    height: 2rem;
-    width: 2rem;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .section-icon-leadership {
+  .experience-section > h2 {
+    margin: 0 0 0.75rem;
     color: #29368f;
-  }
-
-  .section-icon-product {
-    color: #0f766e;
-  }
-
-  .experience-timeline {
-    position: relative;
-    margin-left: 1rem;
-    border-left: 2px solid #d8e0e9;
-  }
-
-  .education-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .education-divider {
-    border-top: 1px solid #d8e0e9;
-  }
-
-  .education-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .education-row h3 {
-    margin: 0;
-    color: #111827;
-    font-size: 1.125rem;
-    font-weight: 700;
-    letter-spacing: normal;
-  }
-
-  .education-meta {
-    color: #586578;
-  }
-
-  .education-description {
-    margin: 0.25rem 0 0;
-    color: #586578;
-    font-size: 0.875rem;
-  }
-
-  .education-date {
-    flex-shrink: 0;
-    color: #586578;
-    font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: uppercase;
   }
 
   .site-footer {

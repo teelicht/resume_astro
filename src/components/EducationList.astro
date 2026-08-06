@@ -1,0 +1,91 @@
+---
+import { marked } from "marked";
+import type { EducationItem } from "../types/resume";
+
+interface Props {
+  items: EducationItem[];
+  title: string;
+}
+
+const { items, title } = Astro.props;
+---
+
+<section class="education-section">
+  <h2>{title}</h2>
+  <div>
+    {
+      items.map((item) => (
+        <article class="education-entry pdf-atomic">
+          <time>{item.date}</time>
+          <div>
+            <h3>{item.title}</h3>
+            <p class="institution">{item.institution}</p>
+            {item.description && (
+              <div
+                class="education-copy"
+                set:html={marked.parse(item.description)}
+              />
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .education-section {
+    margin-top: 1rem;
+    padding-top: 2.25rem;
+    border-top: 3px solid #0f766e;
+  }
+
+  .education-section > h2 {
+    margin: 0 0 0.75rem;
+    color: #0f766e;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .education-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid #d8e0e9;
+  }
+
+  .education-entry time {
+    color: #586578;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .education-entry h3 {
+    margin: 0;
+    color: #111827;
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: 0;
+  }
+
+  .institution,
+  .education-copy :global(p) {
+    margin: 0.25rem 0 0;
+    color: #586578;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 768px) {
+    .education-entry {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+</style>

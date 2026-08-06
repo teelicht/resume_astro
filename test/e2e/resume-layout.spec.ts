@@ -43,3 +43,28 @@ test("focus areas use text instead of chips or progress bars", async ({
   await expect(page.getByTestId("focus-areas")).toBeVisible();
   await expect(page.locator('[role="progressbar"]')).toHaveCount(0);
 });
+
+test("experience entries expose concise scope facts", async ({ page }) => {
+  await page.goto("/de");
+  await expect(page.getByTestId("experience-entry")).toHaveCount(6);
+  await expect(page.getByTestId("experience-scope").first()).toContainText(
+    "30+ Mitarbeitende",
+  );
+  await expect(page.getByTestId("experience-date").first()).toHaveCSS(
+    "white-space",
+    "nowrap",
+  );
+});
+
+test("mobile experience remains within the viewport", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile");
+  await page.goto("/de");
+  const widths = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth,
+  }));
+  expect(widths.content).toBeLessThanOrEqual(widths.viewport);
+  await expect(page.getByTestId("experience-scope").first()).toBeVisible();
+});
