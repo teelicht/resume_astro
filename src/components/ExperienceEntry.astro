@@ -94,6 +94,27 @@ const { item, scopeLabel, pageBreakBefore = false } = Astro.props;
     line-height: 1.6;
   }
 
+  .experience-copy :global(ul) {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    color: #586578;
+    list-style: none;
+  }
+
+  .experience-copy :global(li) {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .experience-copy :global(li + li) {
+    margin-top: 0.3rem;
+  }
+
+  .experience-copy :global(strong) {
+    color: #111827;
+    font-weight: 650;
+  }
+
   .experience-scope {
     padding-top: 0.875rem;
     border-top: 2px solid #0f766e;
@@ -156,6 +177,22 @@ const { item, scopeLabel, pageBreakBefore = false } = Astro.props;
     }
 
     .experience-scope li::after {
+      display: none;
+    }
+  }
+
+  @media print {
+    .experience-entry {
+      padding: 1.35rem 0;
+    }
+
+    .experience-copy :global(p),
+    .experience-copy :global(li) {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+
+    .experience-scope {
       display: none;
     }
   }

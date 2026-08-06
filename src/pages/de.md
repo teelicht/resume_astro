@@ -42,49 +42,60 @@ languages:
 
 leadershipPillars:
   - title: Vertrauen
-    description: Verantwortung beginnt mit einem Vertrauensvorschuss.
+    description: Mein Vertrauen muss man sich nicht erst verdienen – es ist ein Vorschuss. Ich bin davon überzeugt, dass Menschen den inneren Antrieb haben, großartige Arbeit zu leisten und gemeinsam Erfolge zu feiern.
   - title: Offenheit
-    description: Psychologische Sicherheit schafft Raum für klare Entscheidungen und Lernen.
+    description: Psychologische Sicherheit ist für mich die Basis der Zusammenarbeit. Nur wer sich traut, Risiken einzugehen und Fehler offen anzusprechen, bringt Organisationen voran. Offene Worte verstehe ich als Treibstoff für die Weiterentwicklung des Teams.
   - title: Exzellenz
-    description: Starke Spezialist:innen brauchen ein gemeinsames Wozu und passende Rahmenbedingungen.
+    description: Ich arbeite gerne mit Menschen, die in ihrem Fachgebiet besser sind als ich – das ist mein Anspruch an ein starkes Team. Die Spezialisten wissen das „Wie“, ich sorge für das „Wozu“ und die passenden Rahmenbedingungen.
   - title: Empowerment
-    description: Die Entwicklung von Menschen ist Teil der Führungsaufgabe.
+    description: Stillstand ist keine Option. Ich sehe es als meine Pflicht, das Potenzial des Einzelnen zu erkennen und zu fördern. Die Weiterentwicklung der Mitarbeitenden ist nicht nur ein Gewinn für die Organisation, sondern eine notwendige Investition in die persönliche Zukunft jedes Einzelnen.
 
 experience:
   - title: Chief Product Owner eCommerce Customer Touchpoints
     company: REWE International AG
     date: Jan 2022 - Heute
-    description: Führung von drei cross-funktionalen Produktteams für die BILLA Online-Shops in Österreich und Tschechien einschließlich ERP-Integration, ETL-Prozessen, Cloud-Infrastruktur, Barrierefreiheit und Softwarequalität.
+    description: |
+      Ich führe drei cross-funktionale Produktteams, die für die End-to-End-Entwicklung und Wartung unserer Online-Shops (Web, Android, iOS) verantwortlich sind. Meine Teams steuern zudem deren Integration in das interne ERP-System und verwalten die ETL-Prozesse, die das Data Warehouse des Unternehmens speisen.
+
+      - **Erfolge**: Launch der BILLA Online-Shops in Österreich und Tschechien, eine vollständige Migration der Infrastruktur in die Cloud, sowie die Stabilisierung und massive Weiterentwicklung des kompletten Software-Stacks. Darüber hinaus haben wir signifikante Verbesserungen im Bereich Barrierefreiheit (Accessibility) umgesetzt und zahlreiche neue Features ausgeliefert.
+      - **Team**: Parallel dazu wurde das Team stark aufgestockt und externe Partner durch interne Mitarbeiter:innen ersetzt.
+      - **Prozesse**: Wir arbeiten nach skalierten agilen Methoden und legen dabei konstant Fokus auf hochwertige, nachhaltige Softwareentwicklung.
+      - **Budget**: Budgetplanung und -kontrolle für die Abteilung.
     scope: [3 Produktteams, 30+ Mitarbeitende, €5M+ Budget, Web · Android · iOS]
 
   - title: Head of Business Consulting
     company: REWE International AG
     date: Okt 2019 - Jan 2022
-    description: Leitung von Business Consulting und Portfoliomanagement für RIAG.digital sowie Einführung einer Kanban- und Flight-Levels-basierten Planung für bessere Roadmap-Abstimmung und Entscheidungstransparenz.
+    description: |
+      Ich war verantwortlich für Business Consulting und Portfoliomanagement bei RIAG.digital, einer Software Delivery Unit bei REWE International IT. Die Hauptaufgabe lag in der in der Priorisierung und Definition der Roadmap für unseren Bereich, in enger Abstimmung mit allen Stakeholdern. Dazu führte ich, in enger Kooperation mit den Agile Coaches, ein neues Portfolio-Planungs- und Berichtswesen ein, welches auf Kanban und Flight-Levels basierte. Dieses Vorgehen erhöhte die Transparenz, schuf damit die Basis für möglichst objektive Entscheidungen und unterstützte eine Kultur der gegenseitigen Vertrauens.
     scope: [Portfolio & Roadmap, Flight Levels, Stakeholder Alignment]
 
   - title: Head of Software Quality
     company: REWE International AG
     date: Jun 2017 - Okt 2019
-    description: Führung eingebetteter Quality Engineers und Definition der Testautomatisierungsstrategie mit Cypress, Appium, Cucumber, XRay und SonarQube.
+    description: |
+      Ich leitete ein Team von Quality Engineers, die in mehrere Produktteams eingebettet waren. Meine Rolle beinhaltete die Definition der Qualitätssicherungs- und Automatisierungsstrategie für einen diversen Software-Stack, was die Anwendung verschiedener Frameworks (z.B. Cypress, Appium, Cucumber) erforderte. Um das Testmanagement zu zentralisieren und die technische Qualität zu verbessern, führte ich XRay für Jira als für das Test-Management und Reporting ein. Weiters etablierten wir SonarQube zur Überwachung von Codequalität und Testabdeckung.
     scope: [Qualitätsstrategie, Automatisierung, Eingebettete Teams]
 
   - title: Project Manager
     company: REWE International AG
     date: Jun 2015 - Jun 2017
-    description: Neustrukturierung und Auslieferung des Merkur Online-Shops durch Konsolidierung der Partner, Vereinheitlichung der Delivery-Prozesse und Modernisierung der Entwicklungswerkzeuge.
+    description: |
+      Als Projektmanager war ich für die Entwicklung des Merkur Online-Shops verantwortlich. Ich übernahm das Projekt in einem schwierigen Zustand mit drei Entwicklungspartnern und verstreuten internen Ressourcen ohne einheitlichen Prozess. Mein primäres Ziel war es, das Projekt neu zu strukturieren. Das erreichte ich durch die Konsolidierung der externen Partner, die Einrichtung eines zentralen Jira-Projekts mit einem gemeinsamen Scrum-Prozess sowie die Einführung eines monatlichen Management-Reportings. Gemeinsam mit den Teams führte ichein zentrales Git-Repository mit definierten Workflows, eine Artifactory-Instanz für das Paketmanagement und eine neue Caching-Infrastruktur ein. Der Shop ging schlußendlich erfolgreich produktiv.
     scope: [Shop-Launch, Partnerkonsolidierung, Delivery-Prozess]
 
   - title: Gründer
     company: s4w straight4ward GmbH
     date: Feb 2013 - Apr 2015
-    description: Mitgründung einer Softwareberatung und Entwicklung mobiler Anwendungen sowie einer Datenmanagement-Lösung für die Stadt Wien.
+    description: |
+      Ich gründete die s4w straight4ward GmbH gemeinsam mit einem Partner als ein auf Softwareentwicklung und Consulting spezialisiertes Unternehmen. Als primären Kunden gewannen wir die Stadt Wien, für die wir mobile Apps sowie eine Datenmanagement-Lösung entwickelten. Infolge tiefgreifender strategischer Veränderungen beim Hauptkunden suchte ich eine neue berufliche Herausforderung und verließ das Unternehmen.
     scope: [Unternehmensaufbau, Mobile Produkte, Öffentlicher Sektor]
 
   - title: Entwickler bis zum Development Team Lead
     company: Pfizer
     date: Okt 2006 - Feb 2013
-    description: Entwicklung vom C#/ASP.NET-Entwickler zum Backend Development Team Lead während des Unternehmenswachstums von 4 auf 70 Personen; zuletzt Führung von 15 Web- und Mobile-Entwickler:innen.
+    description: |
+      Ich begann als C#/ASP.NET-Entwickler und stieg parallel zum Unternehmenswachstum (von 4 auf 70 Mitarbeiter) in Führungspositionen auf erst als Technical Project Manager, dann als Backend Development Team Lead. In dieser Rolle verantwortete ich ein Team von 15 Web- und Mobile-Entwicklern. Zu meinen Kernaufgaben zählten die Personalverantwortung, die Projekt- und Aufgabensteuerung sowie die Definition der technischen Strategie. Wir entwickelten globale Brand-Websites und Mobile Apps, die sich auf Brand Awareness und medizinische Bildung konzentrierten.
     scope: [15 Entwickler:innen, Web & Mobile, Technische Strategie]
 
 education:

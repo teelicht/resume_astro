@@ -36,6 +36,31 @@ test("leadership principles form one responsive system", async ({
   expect(columnCount).toBe(testInfo.project.name === "mobile" ? 2 : 4);
 });
 
+test("desktop leadership columns keep consistent divider spacing", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name === "mobile");
+  await page.goto("/");
+
+  const excellence = page
+    .getByTestId("leadership-model")
+    .locator("article")
+    .filter({ hasText: "Excellence" });
+  await expect(excellence).toHaveCSS("padding-left", "20px");
+});
+
+test("languages use aligned unbroken rows", async ({ page }) => {
+  await page.goto("/de");
+  const languageItems = page.locator(".language-item");
+  await expect(languageItems).toHaveCount(2);
+  await expect(languageItems.nth(1)).toHaveCSS("white-space", "nowrap");
+  await expect(page.locator(".language-list")).toHaveCSS(
+    "flex-direction",
+    "column",
+  );
+  await expect(page.locator(".language-divider")).toHaveCSS("display", "none");
+});
+
 test("focus areas use text instead of chips or progress bars", async ({
   page,
 }) => {

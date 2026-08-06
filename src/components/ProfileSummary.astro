@@ -88,16 +88,22 @@ const { about, competencies, languages, strings } = Astro.props;
     line-height: 1.55;
   }
 
-  .language-list,
-  .language-item {
+  .language-list {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 0.25rem;
   }
 
+  .language-item {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    white-space: nowrap;
+  }
+
   .language-divider {
-    margin: 0 0.25rem;
-    color: #d8e0e9;
+    display: none;
   }
 
   @media (min-width: 768px) {
@@ -108,6 +114,18 @@ const { about, competencies, languages, strings } = Astro.props;
 
     .focus-areas {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media print {
+    .profile-copy :global(p) {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .focus-areas {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
     }
   }
 </style>
