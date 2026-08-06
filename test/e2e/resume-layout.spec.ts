@@ -61,6 +61,45 @@ test("languages use aligned unbroken rows", async ({ page }) => {
   await expect(page.locator(".language-divider")).toHaveCSS("display", "none");
 });
 
+test("print focus columns stay equal and language rows pack left", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name === "mobile");
+  await page.goto("/de");
+  await page.emulateMedia({ media: "print" });
+
+  const focusArea = page.getByTestId("focus-areas");
+  const focusColumns = focusArea.locator(":scope > div");
+  const languageItems = page.locator(".language-item");
+
+  const [focusBox, firstColumnBox, languageColumnBox] = await Promise.all([
+    focusArea.boundingBox(),
+    focusColumns.first().boundingBox(),
+    focusColumns.last().boundingBox(),
+  ]);
+
+  expect(focusBox).not.toBeNull();
+  expect(firstColumnBox).not.toBeNull();
+  expect(languageColumnBox).not.toBeNull();
+  expect(languageColumnBox!.width).toBeCloseTo(firstColumnBox!.width, 1);
+
+  for (const languageItem of await languageItems.all()) {
+    const itemBox = await languageItem.boundingBox();
+    expect(itemBox).not.toBeNull();
+    expect(itemBox!.x + itemBox!.width).toBeLessThanOrEqual(
+      focusBox!.x + focusBox!.width + 0.5,
+    );
+
+    const [labelBox, valueBox] = await Promise.all([
+      languageItem.locator(":scope > span:nth-last-child(2)").boundingBox(),
+      languageItem.locator(":scope > span:last-child").boundingBox(),
+    ]);
+    expect(labelBox).not.toBeNull();
+    expect(valueBox).not.toBeNull();
+    expect(valueBox!.x - (labelBox!.x + labelBox!.width)).toBeCloseTo(4, 0);
+  }
+});
+
 test("focus areas use text instead of chips or progress bars", async ({
   page,
 }) => {

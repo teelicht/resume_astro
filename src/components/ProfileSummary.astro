@@ -118,12 +118,19 @@ const { about, competencies, languages, strings } = Astro.props;
   }
 
   @media print {
+    .profile-summary {
+      grid-template-columns: 6rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+
     .profile-copy :global(p) {
+      max-width: none;
       font-size: 1rem;
       line-height: 1.5;
     }
 
     .focus-areas {
+      gap: 0.75rem;
       margin-top: 1.25rem;
       padding-top: 1rem;
     }
