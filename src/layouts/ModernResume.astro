@@ -2,7 +2,7 @@
 import "@fontsource-variable/ibm-plex-sans";
 import "@fontsource/ibm-plex-mono/400.css";
 import "../styles.css";
-import LanguageSwitcher from "../components/LanguageSwitcher.astro";
+import ResumeMasthead from "../components/ResumeMasthead.astro";
 import TimelineItem from "../components/TimelineItem.astro";
 import SkillList from "../components/SkillList.astro";
 import { Icon } from "astro-icon/components";
@@ -14,25 +14,14 @@ const FORCE_THEME = import.meta.env.FORCE_THEME || "";
 const { frontmatter } = Astro.props as { frontmatter: ResumeFrontmatter };
 const {
   name,
-  role,
-  socials,
-  facts,
   competencies,
   languages,
-  pdfLink,
   leadershipPillars,
   experience,
   education,
   strings,
   lang = "en",
 } = frontmatter;
-
-const linkedIn = socials.find((s) => s.name.toLowerCase().includes("linkedin"));
-const contactMe = socials.find(
-  (s) =>
-    s.name.toLowerCase().includes("contact") ||
-    s.name.toLowerCase().includes("email"),
-);
 ---
 
 <!doctype html>
@@ -43,283 +32,333 @@ const contactMe = socials.find(
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{frontmatter.title}</title>
   </head>
-  <body
-    class="border-t-4 border-indigo-800 bg-slate-50 pb-12 text-slate-600 antialiased selection:bg-indigo-100 selection:text-indigo-800"
-  >
-    <div class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-8">
-      <!-- Language Switcher -->
-      {
-        !PDF_VIEW && (
-          <div class="mb-6 flex justify-end print:hidden">
-            <LanguageSwitcher currentLang={lang} />
-          </div>
-        )
-      }
+  <body>
+    <div class="page-canvas">
+      <article class="resume-document">
+        <ResumeMasthead resume={frontmatter} pdfView={PDF_VIEW} />
 
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <!-- Sidebar -->
-        <aside
-          class="space-y-6 lg:col-span-4 print:grid print:grid-cols-2 print:gap-2 print:space-y-0"
-        >
-          <!-- Profile Card -->
-          <div
-            class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm lg:sticky lg:top-8 print:static print:row-span-3 print:border-slate-300 print:shadow-none"
-          >
-            <div class="flex flex-col items-center text-center">
-              <img
-                src="/profileshot.jpg"
-                alt={name}
-                class="mb-4 h-36 w-36 rounded-full object-cover shadow-sm print:shadow-none"
-              />
-              <h1 class="text-2xl font-bold text-slate-900">{name}</h1>
-              <p class="font-medium text-indigo-800">{role}</p>
+        <div class="resume-body">
+          <aside class="resume-sidebar">
+            <SkillList
+              title={strings.leadership}
+              skills={competencies.leadership}
+              color="indigo"
+            />
+            <SkillList
+              title={strings.technology}
+              skills={competencies.technology}
+              color="teal"
+            />
 
-              <div class="mt-6 w-full space-y-3 print:hidden">
+            <div class="languages-panel">
+              <h3>{strings.languages}</h3>
+              <div class="languages-list">
                 {
-                  contactMe && (
-                    <a
-                      href={contactMe.url}
-                      class="flex w-full items-center justify-center rounded-lg bg-indigo-800 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-900"
-                    >
-                      {contactMe.name}
-                    </a>
-                  )
-                }
-                {
-                  !PDF_VIEW && (
-                    <a
-                      href={pdfLink}
-                      class="flex w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-all hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-800"
-                    >
-                      <Icon
-                        name="mdi:download"
-                        class="mr-2 h-4 w-4 text-slate-400 group-hover:text-indigo-500"
-                      />
-                      {strings.download}
-                    </a>
-                  )
-                }
-              </div>
-            </div>
-
-            <div class="mt-8 space-y-3 border-t border-slate-100 pt-6 text-sm">
-              <div class="flex items-center text-slate-600">
-                <Icon
-                  name="mdi:map-marker"
-                  class="mr-3 h-4 w-4 text-slate-400"
-                />
-                {facts.location}
-              </div>
-              <div class="flex items-center text-slate-600">
-                <Icon name="mdi:email" class="mr-3 h-4 w-4 text-slate-400" />
-                <a
-                  href={`mailto:${facts.email}`}
-                  class="transition-colors hover:text-indigo-800"
-                  >{facts.email}</a
-                >
-              </div>
-              {
-                facts.phone && (
-                  <div class="hidden items-center text-slate-600 print:flex">
-                    <Icon
-                      name="mdi:phone"
-                      class="mr-3 h-4 w-4 text-slate-400"
-                    />
-                    <a
-                      href={`tel:${facts.phone}`}
-                      class="transition-colors hover:text-indigo-800"
-                    >
-                      {facts.phone}
-                    </a>
-                  </div>
-                )
-              }
-              {
-                facts.website && (
-                  <div class="flex items-center text-slate-600">
-                    <Icon name="mdi:web" class="mr-3 h-4 w-4 text-slate-400" />
-                    <a
-                      href={facts.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="transition-colors hover:text-indigo-800"
-                    >
-                      {facts.website.replace(/^https?:\/\//, "")}
-                    </a>
-                  </div>
-                )
-              }
-              {
-                linkedIn && (
-                  <div class="flex items-center text-slate-600">
-                    <Icon
-                      name="mdi:linkedin"
-                      class="mr-3 h-4 w-4 text-slate-400"
-                    />
-                    <a
-                      href={linkedIn.url}
-                      class="transition-colors hover:text-indigo-800"
-                    >
-                      LinkedIn Profile
-                    </a>
-                  </div>
-                )
-              }
-            </div>
-          </div>
-
-          <!-- Skills -->
-          <SkillList
-            title={strings.leadership}
-            skills={competencies.leadership}
-            color="indigo"
-          />
-          <SkillList
-            title={strings.technology}
-            skills={competencies.technology}
-            color="teal"
-          />
-
-          <!-- Languages -->
-          <div
-            class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm print:border-slate-300 print:shadow-none"
-          >
-            <h3
-              class="mb-4 text-xs font-bold tracking-wider text-slate-500 uppercase"
-            >
-              {strings.languages}
-            </h3>
-            <div class="space-y-3">
-              {
-                languages.map((lang) => (
-                  <div class="flex items-center justify-between text-sm">
-                    <span class="font-medium text-slate-700">{lang.language}</span>
-                    <span class="text-slate-500">{lang.level}</span>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        </aside>
-
-        <!-- Main Content -->
-        <main class="space-y-8 lg:col-span-8">
-          <!-- About Me -->
-          {
-            frontmatter.about && (
-              <section class="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm print:border-slate-300 print:shadow-none">
-                <h2 class="mb-4 text-xl font-bold text-slate-900">
-                  {strings.aboutTitle}
-                </h2>
-                <div
-                  class="prose prose-slate max-w-none leading-relaxed text-slate-600"
-                  set:html={marked.parse(frontmatter.about)}
-                />
-              </section>
-            )
-          }
-
-          <!-- Leadership Pillars -->
-          {
-            leadershipPillars && leadershipPillars.length > 0 && (
-              <section>
-                <h2 class="mb-6 flex items-center text-xl font-bold text-slate-900">
-                  <span class="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-800">
-                    <Icon name="mdi:star" class="h-5 w-5" />
-                  </span>
-                  {strings.leadershipPillarsTitle}
-                </h2>
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {leadershipPillars.map((pillar) => (
-                    <div class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm transition-shadow hover:shadow-md print:border-slate-300 print:shadow-none">
-                      <h3 class="mb-4 text-xs font-bold tracking-wider text-slate-500 uppercase">
-                        {pillar.title}
-                      </h3>
-                      <p class="text-sm leading-relaxed text-slate-600">
-                        {pillar.description}
-                      </p>
+                  languages.map((entry) => (
+                    <div class="language-row">
+                      <span>{entry.language}</span>
+                      <span>{entry.level}</span>
                     </div>
-                  ))}
-                </div>
-              </section>
-            )
-          }
+                  ))
+                }
+              </div>
+            </div>
+          </aside>
 
-          <!-- Work Experience -->
-          {
-            experience && experience.length > 0 && (
-              <section>
-                <h2 class="mb-6 flex items-center text-xl font-bold text-slate-900">
-                  <span class="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-800">
-                    <Icon name="mdi:briefcase" class="h-5 w-5" />
-                  </span>
-                  {strings.workExperience}
-                </h2>
+          <main class="resume-main">
+            {
+              frontmatter.about && (
+                <section class="content-panel">
+                  <h2>{strings.aboutTitle}</h2>
+                  <div
+                    class="prose prose-slate max-w-none leading-relaxed"
+                    set:html={marked.parse(frontmatter.about)}
+                  />
+                </section>
+              )
+            }
 
-                <div class="relative ml-4 space-y-8 border-l-2 border-slate-200">
-                  {experience.map((job, index) => (
-                    <TimelineItem
-                      title={job.title}
-                      company={job.company}
-                      date={job.date}
-                      current={index === 0}
-                    >
-                      <div
-                        class="prose prose-sm prose-slate max-w-none"
-                        set:html={marked.parse(job.description)}
-                      />
-                    </TimelineItem>
-                  ))}
-                </div>
-              </section>
-            )
-          }
-
-          <!-- Education -->
-          {
-            education && education.length > 0 && (
-              <section>
-                <h2 class="mb-6 flex items-center text-xl font-bold text-slate-900">
-                  <span class="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
-                    <Icon name="mdi:school" class="h-5 w-5" />
-                  </span>
-                  {strings.education}
-                </h2>
-                <div class="space-y-6 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm print:border-slate-300 print:shadow-none">
-                  {education.map((edu, index) => (
-                    <>
-                      {index > 0 && (
-                        <div class="w-full border-t border-slate-100" />
-                      )}
-                      <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0">
-                          <h3 class="text-lg font-bold text-slate-900">
-                            {edu.title}
-                          </h3>
-                          <div class="text-slate-500">{edu.institution}</div>
-                          {edu.description && (
-                            <p class="mt-1 text-sm text-slate-400">
-                              {edu.description}
-                            </p>
-                          )}
-                        </div>
-                        <span class="h-fit shrink-0 rounded-full bg-slate-100 px-3 py-1 text-sm font-medium whitespace-nowrap text-slate-500">
-                          {edu.date}
-                        </span>
+            {
+              leadershipPillars && leadershipPillars.length > 0 && (
+                <section>
+                  <h2 class="section-title">
+                    <span class="section-icon section-icon-leadership">
+                      <Icon name="mdi:star" class="h-5 w-5" />
+                    </span>
+                    {strings.leadershipPillarsTitle}
+                  </h2>
+                  <div class="pillars-grid">
+                    {leadershipPillars.map((pillar) => (
+                      <div class="content-panel pillar-card">
+                        <h3>{pillar.title}</h3>
+                        <p>{pillar.description}</p>
                       </div>
-                    </>
-                  ))}
-                </div>
-              </section>
-            )
-          }
-        </main>
-      </div>
+                    ))}
+                  </div>
+                </section>
+              )
+            }
 
-      <div class="mt-12 pb-8 text-center text-sm text-slate-400 print:hidden">
+            {
+              experience && experience.length > 0 && (
+                <section>
+                  <h2 class="section-title">
+                    <span class="section-icon section-icon-leadership">
+                      <Icon name="mdi:briefcase" class="h-5 w-5" />
+                    </span>
+                    {strings.workExperience}
+                  </h2>
+
+                  <div class="experience-timeline">
+                    {experience.map((job, index) => (
+                      <TimelineItem
+                        title={job.title}
+                        company={job.company}
+                        date={job.date}
+                        current={index === 0}
+                      >
+                        <div
+                          class="prose prose-sm prose-slate max-w-none"
+                          set:html={marked.parse(job.description)}
+                        />
+                      </TimelineItem>
+                    ))}
+                  </div>
+                </section>
+              )
+            }
+
+            {
+              education && education.length > 0 && (
+                <section>
+                  <h2 class="section-title">
+                    <span class="section-icon section-icon-product">
+                      <Icon name="mdi:school" class="h-5 w-5" />
+                    </span>
+                    {strings.education}
+                  </h2>
+                  <div class="content-panel education-panel">
+                    {education.map((edu, index) => (
+                      <>
+                        {index > 0 && <div class="education-divider" />}
+                        <div class="education-row">
+                          <div>
+                            <h3>{edu.title}</h3>
+                            <div class="education-meta">{edu.institution}</div>
+                            {edu.description && (
+                              <p class="education-description">
+                                {edu.description}
+                              </p>
+                            )}
+                          </div>
+                          <span class="education-date">{edu.date}</span>
+                        </div>
+                      </>
+                    ))}
+                  </div>
+                </section>
+              )
+            }
+          </main>
+        </div>
+      </article>
+
+      <div class="site-footer print:hidden">
         &copy; {new Date().getFullYear()}
         {name}. Built with Astro & Tailwind CSS.
       </div>
     </div>
   </body>
 </html>
+
+<style>
+  .page-canvas {
+    margin: 0 auto;
+    max-width: 72rem;
+    padding: 1rem 1rem 3rem;
+  }
+
+  .resume-document {
+    border-top: 5px solid #29368f;
+    background: #fff;
+    color: #111827;
+    box-shadow: 0 24px 70px rgba(23, 32, 51, 0.13);
+  }
+
+  .resume-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  .resume-sidebar,
+  .resume-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .languages-panel,
+  .content-panel {
+    border-top: 1px solid #d8e0e9;
+    padding-top: 1rem;
+  }
+
+  .languages-panel h3,
+  .pillar-card h3 {
+    margin: 0 0 0.75rem;
+    color: #586578;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: uppercase;
+  }
+
+  .languages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .language-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #586578;
+    font-size: 0.875rem;
+  }
+
+  .language-row span:first-child {
+    color: #111827;
+    font-weight: 500;
+  }
+
+  .content-panel h2,
+  .section-title {
+    margin: 0 0 1rem;
+    color: #111827;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: normal;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-icon {
+    display: inline-flex;
+    height: 2rem;
+    width: 2rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .section-icon-leadership {
+    color: #29368f;
+  }
+
+  .section-icon-product {
+    color: #0f766e;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .pillar-card p {
+    margin: 0;
+    color: #586578;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .experience-timeline {
+    position: relative;
+    margin-left: 1rem;
+    border-left: 2px solid #d8e0e9;
+  }
+
+  .education-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .education-divider {
+    border-top: 1px solid #d8e0e9;
+  }
+
+  .education-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .education-row h3 {
+    margin: 0;
+    color: #111827;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: normal;
+  }
+
+  .education-meta {
+    color: #586578;
+  }
+
+  .education-description {
+    margin: 0.25rem 0 0;
+    color: #586578;
+    font-size: 0.875rem;
+  }
+
+  .education-date {
+    flex-shrink: 0;
+    color: #586578;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .site-footer {
+    margin-top: 1.5rem;
+    color: #586578;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  @media (min-width: 1024px) {
+    .page-canvas {
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    .resume-body {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 2rem;
+      padding: 2rem 3.375rem 3rem;
+    }
+
+    .pillars-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media print {
+    .page-canvas {
+      max-width: none;
+      padding: 0;
+    }
+
+    .resume-document {
+      box-shadow: none;
+    }
+  }
+</style>

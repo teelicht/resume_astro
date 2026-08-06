@@ -1,36 +1,64 @@
 ---
 interface Props {
-  currentLang: 'en' | 'de';
+  currentLang: "en" | "de";
 }
 
 const { currentLang } = Astro.props;
-
-const commonClasses = "px-3 py-1.5 rounded-md text-sm font-medium transition-colors";
-const activeClasses = "bg-indigo-50 text-indigo-800 shadow-sm cursor-default";
-const inactiveClasses = "text-slate-500 hover:text-slate-900";
 ---
 
-<div class="bg-white p-1 rounded-lg border border-slate-200 shadow-sm inline-flex">
+<div class="language-switcher">
   <a
     href="/"
-    class:list={[
-      commonClasses,
-      currentLang === 'en' ? activeClasses : inactiveClasses
-    ]}
-    aria-current={currentLang === 'en' ? 'page' : false}
-    aria-label={currentLang === 'en' ? 'Current language: English' : 'Switch to English'}
+    class:list={["lang-link", { "is-current": currentLang === "en" }]}
+    aria-current={currentLang === "en" ? "page" : undefined}
+    aria-label={
+      currentLang === "en" ? "Current language: English" : "Switch to English"
+    }
   >
     English
   </a>
+  <span class="lang-divider" aria-hidden="true">/</span>
   <a
     href="/de"
-    class:list={[
-      commonClasses,
-      currentLang === 'de' ? activeClasses : inactiveClasses
-    ]}
-    aria-current={currentLang === 'de' ? 'page' : false}
-    aria-label={currentLang === 'de' ? 'Current language: German' : 'Switch to German'}
+    class:list={["lang-link", { "is-current": currentLang === "de" }]}
+    aria-current={currentLang === "de" ? "page" : undefined}
+    aria-label={
+      currentLang === "de" ? "Current language: German" : "Switch to German"
+    }
   >
     Deutsch
   </a>
 </div>
+
+<style>
+  .language-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+  }
+
+  .lang-link {
+    color: #586578;
+    text-decoration: none;
+    letter-spacing: normal;
+  }
+
+  .lang-link:hover {
+    color: #111827;
+  }
+
+  .lang-link.is-current {
+    color: #111827;
+    font-weight: 600;
+  }
+
+  .lang-link:focus-visible {
+    outline: 2px solid #29368f;
+    outline-offset: 3px;
+  }
+
+  .lang-divider {
+    color: #d8e0e9;
+  }
+</style>

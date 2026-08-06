@@ -2,6 +2,13 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
+  --color-ink: #111827;
+  --color-leadership: #29368f;
+  --color-product: #0f766e;
+  --color-steel: #586578;
+  --color-rule: #d8e0e9;
+  --color-canvas: #f3f5f7;
+
   --color-indigo-50: #eef2ff;
   --color-indigo-100: #e0e7ff;
   --color-indigo-200: #c7d2fe;
@@ -16,12 +23,20 @@
 }
 
 body {
-  font-family: "Poppins", sans-serif;
+  margin: 0;
+  font-family: "IBM Plex Sans Variable", sans-serif;
+  background: #f3f5f7;
+  color: #111827;
+}
+
+:focus-visible {
+  outline: 2px solid #29368f;
+  outline-offset: 3px;
 }
 
 ::selection {
-  background-color: var(--color-indigo-100);
-  color: var(--color-indigo-800);
+  background-color: color-mix(in srgb, #29368f 18%, white);
+  color: #111827;
 }
 
 @media print {
