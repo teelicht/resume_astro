@@ -77,7 +77,7 @@
 - Produces: Playwright projects named `desktop` and `mobile`, both using `baseURL: "http://127.0.0.1:4321"`.
 - Produces: `pnpm test:e2e` and `pnpm test:pdf` scripts used by all later tasks.
 
-- [ ] **Step 1: Install the approved font and PDF-test dependencies**
+- [x] **Step 1: Install the approved font and PDF-test dependencies**
 
 Run:
 
@@ -88,7 +88,7 @@ pnpm add -D @fontsource-variable/ibm-plex-sans@^5.3.0 @fontsource/ibm-plex-mono@
 
 Expected: `package.json` and `pnpm-lock.yaml` replace Poppins with the two IBM Plex packages and add pdf-lib.
 
-- [ ] **Step 2: Add the Playwright configuration**
+- [x] **Step 2: Add the Playwright configuration**
 
 Create `playwright.config.ts`:
 
@@ -125,7 +125,7 @@ export default defineConfig({
 });
 ```
 
-- [ ] **Step 3: Add baseline smoke tests that pass against the existing site**
+- [x] **Step 3: Add baseline smoke tests that pass against the existing site**
 
 Create `test/e2e/resume-smoke.spec.ts`:
 
@@ -149,7 +149,7 @@ for (const route of ["/", "/de"]) {
 }
 ```
 
-- [ ] **Step 4: Add package scripts**
+- [x] **Step 4: Add package scripts**
 
 Set these scripts in `package.json`:
 
@@ -163,13 +163,13 @@ Set these scripts in `package.json`:
 }
 ```
 
-- [ ] **Step 5: Run the baseline tests**
+- [x] **Step 5: Run the baseline tests**
 
 Run: `pnpm test:e2e`
 
 Expected: 4 tests pass, covering two routes across desktop and mobile.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add package.json pnpm-lock.yaml playwright.config.ts test/e2e/resume-smoke.spec.ts
