@@ -27,12 +27,12 @@ competencies:
   leadership:
     - Team Leadership & Mentoring
     - Produkt- & Portfoliomanagement
-    - Agile Skalierung
-    - Budgetmanagement
+    - Agile Skalierung & Nearshoring
+    - Budgetverantwortung (€5M+)
     - Vendor Management
   technology:
-    - Breites Grundverständis
-    - Implementierung von AI-Assistenten
+    - Fundierte technische Expertise
+    - Einsatz von KI im gesamten SDLC
 
 languages:
   - language: Deutsch

@@ -26,13 +26,13 @@ socials:
 competencies:
   leadership:
     - Team Leadership & Mentoring
-    - Product & PortfolioManagement
-    - Agile Scaling
-    - Budget Management (€5M+)
+    - Product & Portfolio Management
+    - Agile Scaling & Near Shoring
+    - Budget Responsibility (€5M+)
     - Vendor Management
   technology:
-    - Sound and broad technical foundation
-    - Implementation of AI-assistants
+    - Sound and broad Technical Foundation
+    - AI usage throughout the SDLC
 
 languages:
   - language: German
