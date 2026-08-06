@@ -90,4 +90,25 @@ const { pillars, title } = Astro.props;
       border-right: 0;
     }
   }
+
+  @media print {
+    .leadership-model {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .leadership-model article,
+    .leadership-model article:nth-child(odd) {
+      padding: 1.25rem;
+      border-right: 1px solid #d8e0e9;
+    }
+
+    .leadership-model article:first-child {
+      padding-left: 0;
+    }
+
+    .leadership-model article:last-child {
+      padding-right: 0;
+      border-right: 0;
+    }
+  }
 </style>

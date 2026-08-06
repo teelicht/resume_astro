@@ -42,31 +42,39 @@ body {
 @media print {
   @page {
     size: A4;
+    margin: 10mm 12mm 12mm;
   }
 
   body {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
-  /* Prevent awkward breaks */
+  .page-canvas,
+  .resume-document {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .pdf-break-before {
+    break-before: page;
+  }
+
+  .pdf-atomic,
+  .experience-entry,
+  .education-entry,
+  .leadership-section {
+    break-inside: avoid;
+  }
+
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
+  h4 {
     break-after: avoid;
-  }
-
-  p,
-  li {
-    break-inside: avoid;
-  }
-
-  section,
-  .card,
-  .bg-white {
-    break-inside: avoid;
   }
 }

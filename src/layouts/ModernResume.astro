@@ -13,6 +13,11 @@ const PDF_VIEW = import.meta.env.PUBLIC_PDF_VIEW === "true";
 const FORCE_THEME = import.meta.env.FORCE_THEME || "";
 const { frontmatter } = Astro.props as { frontmatter: ResumeFrontmatter };
 const { experience, education, strings, lang = "en" } = frontmatter;
+const experiencePages = [
+  experience.slice(0, 2),
+  experience.slice(2, 5),
+  experience.slice(5),
+];
 ---
 
 <!doctype html>
@@ -25,43 +30,66 @@ const { experience, education, strings, lang = "en" } = frontmatter;
   </head>
   <body>
     <div class="page-canvas">
-      <article class="resume-document">
-        <ResumeMasthead resume={frontmatter} pdfView={PDF_VIEW} />
-
-        <main class="resume-main">
-          <ProfileSummary
-            about={frontmatter.about}
-            competencies={frontmatter.competencies}
-            languages={frontmatter.languages}
-            strings={frontmatter.strings}
-          />
-
-          <LeadershipModel
-            pillars={frontmatter.leadershipPillars}
-            title={frontmatter.strings.leadershipPillarsTitle}
-          />
-
-          {
-            experience && experience.length > 0 && (
-              <section
-                class:list={[
-                  "experience-section",
-                  { "pdf-break-before": PDF_VIEW },
-                ]}
-              >
-                <h2>{strings.workExperience}</h2>
-                {experience.map((item, index) => (
-                  <ExperienceEntry
-                    item={item}
-                    scopeLabel={strings.scope}
-                    pageBreakBefore={PDF_VIEW && (index === 2 || index === 5)}
+      <article class:list={["resume-document", { "pdf-document": PDF_VIEW }]}>
+        {
+          PDF_VIEW ? (
+            <>
+              <section class="pdf-page pdf-first-page">
+                <ResumeMasthead resume={frontmatter} pdfView={true} />
+                <div class="pdf-page-content">
+                  <ProfileSummary
+                    about={frontmatter.about}
+                    competencies={frontmatter.competencies}
+                    languages={frontmatter.languages}
+                    strings={frontmatter.strings}
                   />
-                ))}
-                <EducationList items={education} title={strings.education} />
+                  <LeadershipModel
+                    pillars={frontmatter.leadershipPillars}
+                    title={frontmatter.strings.leadershipPillarsTitle}
+                  />
+                </div>
               </section>
-            )
-          }
-        </main>
+
+              {experiencePages.map((items, pageIndex) => (
+                <section class="pdf-page pdf-experience-page">
+                  {pageIndex === 0 && <h2>{strings.workExperience}</h2>}
+                  {items.map((item) => (
+                    <ExperienceEntry item={item} scopeLabel={strings.scope} />
+                  ))}
+                  {pageIndex === 2 && (
+                    <EducationList
+                      items={education}
+                      title={strings.education}
+                    />
+                  )}
+                </section>
+              ))}
+            </>
+          ) : (
+            <>
+              <ResumeMasthead resume={frontmatter} pdfView={false} />
+              <main class="resume-main">
+                <ProfileSummary
+                  about={frontmatter.about}
+                  competencies={frontmatter.competencies}
+                  languages={frontmatter.languages}
+                  strings={frontmatter.strings}
+                />
+                <LeadershipModel
+                  pillars={frontmatter.leadershipPillars}
+                  title={frontmatter.strings.leadershipPillarsTitle}
+                />
+                <section class="experience-section">
+                  <h2>{strings.workExperience}</h2>
+                  {experience.map((item) => (
+                    <ExperienceEntry item={item} scopeLabel={strings.scope} />
+                  ))}
+                  <EducationList items={education} title={strings.education} />
+                </section>
+              </main>
+            </>
+          )
+        }
       </article>
     </div>
   </body>
@@ -90,6 +118,48 @@ const { experience, education, strings, lang = "en" } = frontmatter;
   }
 
   .experience-section > h2 {
+    margin: 0 0 0.75rem;
+    color: #29368f;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .pdf-document {
+    border-top: 0;
+  }
+
+  .pdf-page {
+    break-inside: avoid-page;
+  }
+
+  .pdf-page + .pdf-page {
+    break-before: page;
+  }
+
+  .pdf-first-page {
+    border-top: 5px solid #29368f;
+  }
+
+  .pdf-page-content,
+  .pdf-experience-page {
+    padding: 2rem 3.375rem 3rem;
+  }
+
+  .pdf-page-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .pdf-first-page .pdf-page-content {
+    padding-top: 1.75rem;
+    padding-bottom: 0;
+  }
+
+  .pdf-experience-page > h2 {
     margin: 0 0 0.75rem;
     color: #29368f;
     font-family: "IBM Plex Mono", monospace;
