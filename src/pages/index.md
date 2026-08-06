@@ -55,7 +55,7 @@ experience:
     company: REWE International AG
     date: Jan 2022 - Present
     description: |
-      I manage three cross-functional product teams responsible for the end-to-end development of our online shops (Web, Android, iOS), including ERP integration and data warehouse ETL processes. Im responsible for about 30 internal employees and a varying number of external contractors.
+      I manage three cross-functional product teams responsible for the end-to-end development of our online shops (Web, Android, iOS), including ERP integration and data warehouse ETL processes. I am responsible for about 30 internal employees and a varying number of external contractors.
 
       - **Successes**: Launched the online shops for Austria and Czechia while scaling the team. Successfully migrated all infrastructure to the cloud and stabilized the software stack for high-load scenarios. Consistently invested into software quality and accessibility.
       - **Team**: Expanded the team capacity by more than 60% within 2 years. Built up two component-teams from scratch. Keeping turnover to almost zero.
