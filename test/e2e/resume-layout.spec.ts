@@ -21,3 +21,25 @@ test("utility controls remain keyboard reachable", async ({ page }) => {
     utilityBar.getByRole("link", { name: /Download/ }),
   ).toBeVisible();
 });
+
+test("leadership principles form one responsive system", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/de");
+  const model = page.getByTestId("leadership-model");
+  await expect(model.locator("article")).toHaveCount(4);
+
+  const columnCount = await model.evaluate(
+    (element) =>
+      getComputedStyle(element).gridTemplateColumns.split(" ").length,
+  );
+  expect(columnCount).toBe(testInfo.project.name === "mobile" ? 2 : 4);
+});
+
+test("focus areas use text instead of chips or progress bars", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByTestId("focus-areas")).toBeVisible();
+  await expect(page.locator('[role="progressbar"]')).toHaveCount(0);
+});

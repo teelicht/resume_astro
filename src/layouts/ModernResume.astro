@@ -3,8 +3,9 @@ import "@fontsource-variable/ibm-plex-sans";
 import "@fontsource/ibm-plex-mono/400.css";
 import "../styles.css";
 import ResumeMasthead from "../components/ResumeMasthead.astro";
+import ProfileSummary from "../components/ProfileSummary.astro";
+import LeadershipModel from "../components/LeadershipModel.astro";
 import TimelineItem from "../components/TimelineItem.astro";
-import SkillList from "../components/SkillList.astro";
 import { Icon } from "astro-icon/components";
 import { marked } from "marked";
 import type { ResumeFrontmatter } from "../types/resume";
@@ -12,16 +13,7 @@ import type { ResumeFrontmatter } from "../types/resume";
 const PDF_VIEW = import.meta.env.PUBLIC_PDF_VIEW === "true";
 const FORCE_THEME = import.meta.env.FORCE_THEME || "";
 const { frontmatter } = Astro.props as { frontmatter: ResumeFrontmatter };
-const {
-  name,
-  competencies,
-  languages,
-  leadershipPillars,
-  experience,
-  education,
-  strings,
-  lang = "en",
-} = frontmatter;
+const { name, experience, education, strings, lang = "en" } = frontmatter;
 ---
 
 <!doctype html>
@@ -38,66 +30,18 @@ const {
         <ResumeMasthead resume={frontmatter} pdfView={PDF_VIEW} />
 
         <div class="resume-body">
-          <aside class="resume-sidebar">
-            <SkillList
-              title={strings.leadership}
-              skills={competencies.leadership}
-              color="indigo"
-            />
-            <SkillList
-              title={strings.technology}
-              skills={competencies.technology}
-              color="teal"
-            />
-
-            <div class="languages-panel">
-              <h3>{strings.languages}</h3>
-              <div class="languages-list">
-                {
-                  languages.map((entry) => (
-                    <div class="language-row">
-                      <span>{entry.language}</span>
-                      <span>{entry.level}</span>
-                    </div>
-                  ))
-                }
-              </div>
-            </div>
-          </aside>
-
           <main class="resume-main">
-            {
-              frontmatter.about && (
-                <section class="content-panel">
-                  <h2>{strings.aboutTitle}</h2>
-                  <div
-                    class="prose prose-slate max-w-none leading-relaxed"
-                    set:html={marked.parse(frontmatter.about)}
-                  />
-                </section>
-              )
-            }
+            <ProfileSummary
+              about={frontmatter.about}
+              competencies={frontmatter.competencies}
+              languages={frontmatter.languages}
+              strings={frontmatter.strings}
+            />
 
-            {
-              leadershipPillars && leadershipPillars.length > 0 && (
-                <section>
-                  <h2 class="section-title">
-                    <span class="section-icon section-icon-leadership">
-                      <Icon name="mdi:star" class="h-5 w-5" />
-                    </span>
-                    {strings.leadershipPillarsTitle}
-                  </h2>
-                  <div class="pillars-grid">
-                    {leadershipPillars.map((pillar) => (
-                      <div class="content-panel pillar-card">
-                        <h3>{pillar.title}</h3>
-                        <p>{pillar.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )
-            }
+            <LeadershipModel
+              pillars={frontmatter.leadershipPillars}
+              title={frontmatter.strings.leadershipPillarsTitle}
+            />
 
             {
               experience && experience.length > 0 && (
@@ -186,13 +130,9 @@ const {
   }
 
   .resume-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
     padding: 1.5rem 1.25rem 2.5rem;
   }
 
-  .resume-sidebar,
   .resume-main {
     display: flex;
     flex-direction: column;
@@ -200,39 +140,9 @@ const {
     min-width: 0;
   }
 
-  .languages-panel,
   .content-panel {
     border-top: 1px solid #d8e0e9;
     padding-top: 1rem;
-  }
-
-  .languages-panel h3,
-  .pillar-card h3 {
-    margin: 0 0 0.75rem;
-    color: #586578;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: normal;
-    text-transform: uppercase;
-  }
-
-  .languages-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .language-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    color: #586578;
-    font-size: 0.875rem;
-  }
-
-  .language-row span:first-child {
-    color: #111827;
-    font-weight: 500;
   }
 
   .content-panel h2,
@@ -264,19 +174,6 @@ const {
 
   .section-icon-product {
     color: #0f766e;
-  }
-
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .pillar-card p {
-    margin: 0;
-    color: #586578;
-    font-size: 0.875rem;
-    line-height: 1.55;
   }
 
   .experience-timeline {
@@ -341,13 +238,7 @@ const {
     }
 
     .resume-body {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      gap: 2rem;
       padding: 2rem 3.375rem 3rem;
-    }
-
-    .pillars-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

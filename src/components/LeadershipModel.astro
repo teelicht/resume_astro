@@ -1,0 +1,93 @@
+---
+import type { LeadershipPillar } from "../types/resume";
+
+interface Props {
+  pillars: LeadershipPillar[];
+  title: string;
+}
+
+const { pillars, title } = Astro.props;
+---
+
+<section class="leadership-section pdf-atomic">
+  <h2>{title}</h2>
+  <div data-testid="leadership-model" class="leadership-model">
+    {
+      pillars.map((pillar) => (
+        <article>
+          <h3>{pillar.title}</h3>
+          <p>{pillar.description}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .leadership-section {
+    border-top: 3px solid #29368f;
+  }
+
+  .leadership-section > h2 {
+    margin: 0;
+    padding: 1rem 0 1.25rem;
+    color: #29368f;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .leadership-model {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid #d8e0e9;
+  }
+
+  .leadership-model article {
+    min-width: 0;
+    padding: 1.125rem 0.75rem 1.25rem;
+    border-bottom: 1px solid #d8e0e9;
+  }
+
+  .leadership-model article:nth-child(odd) {
+    padding-left: 0;
+    border-right: 1px solid #d8e0e9;
+  }
+
+  .leadership-model h3 {
+    margin: 0;
+    color: #111827;
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: 0;
+  }
+
+  .leadership-model p {
+    margin: 0.45rem 0 0;
+    color: #586578;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 1024px) {
+    .leadership-model {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .leadership-model article {
+      padding: 1.25rem 1.25rem 1.5rem;
+      border-right: 1px solid #d8e0e9;
+    }
+
+    .leadership-model article:first-child {
+      padding-left: 0;
+    }
+
+    .leadership-model article:last-child {
+      padding-right: 0;
+      border-right: 0;
+    }
+  }
+</style>

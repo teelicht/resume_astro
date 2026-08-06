@@ -1,0 +1,94 @@
+---
+import { marked } from "marked";
+import type { ResumeFrontmatter } from "../types/resume";
+
+interface Props {
+  about: ResumeFrontmatter["about"];
+  competencies: ResumeFrontmatter["competencies"];
+  languages: ResumeFrontmatter["languages"];
+  strings: ResumeFrontmatter["strings"];
+}
+
+const { about, competencies, languages, strings } = Astro.props;
+---
+
+<section data-testid="profile-summary" class="resume-section profile-summary">
+  <h2 class="section-label">{strings.aboutTitle}</h2>
+  <div>
+    <div class="profile-copy" set:html={marked.parse(about)} />
+    <div data-testid="focus-areas" class="focus-areas">
+      <div>
+        <h3>{strings.leadership}</h3>
+        <p>{competencies.leadership.join(" · ")}</p>
+      </div>
+      <div>
+        <h3>{strings.technology}</h3>
+        <p>{competencies.technology.join(" · ")}</p>
+      </div>
+      <div>
+        <h3>{strings.languages}</h3>
+        <p>
+          {
+            languages
+              .map(({ language, level }) => `${language}: ${level}`)
+              .join(" · ")
+          }
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .profile-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .section-label,
+  .focus-areas h3 {
+    margin: 0;
+    color: #586578;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .profile-copy :global(p) {
+    max-width: 47rem;
+    margin: 0;
+    color: #111827;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .focus-areas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #d8e0e9;
+  }
+
+  .focus-areas p {
+    margin: 0.35rem 0 0;
+    color: #586578;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 768px) {
+    .profile-summary {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .focus-areas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
