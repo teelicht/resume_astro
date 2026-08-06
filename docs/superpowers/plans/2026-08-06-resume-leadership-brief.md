@@ -194,7 +194,7 @@ git commit -m "test: add responsive resume test harness"
 - Produces: optional `ExperienceItem.scope: string[]` rendered by Task 5.
 - Consumes: existing Markdown frontmatter passed by Astro as `Astro.props.frontmatter`.
 
-- [ ] **Step 1: Write a failing content test for the approved concise profile**
+- [x] **Step 1: Write a failing content test for the approved concise profile**
 
 Create `test/e2e/resume-content.spec.ts`:
 
@@ -220,13 +220,13 @@ test("German profile uses the concise leadership statement", async ({
 });
 ```
 
-- [ ] **Step 2: Run the content test to verify it fails**
+- [x] **Step 2: Run the content test to verify it fails**
 
 Run: `pnpm exec playwright test test/e2e/resume-content.spec.ts --project=desktop`
 
 Expected: FAIL because both approved profile sentences are absent.
 
-- [ ] **Step 3: Add the shared type model**
+- [x] **Step 3: Add the shared type model**
 
 Create `src/types/resume.ts`:
 
@@ -304,7 +304,7 @@ import type { ResumeFrontmatter } from "../types/resume";
 const { frontmatter } = Astro.props as { frontmatter: ResumeFrontmatter };
 ```
 
-- [ ] **Step 4: Replace the profile and pillar copy with the approved concise wording**
+- [x] **Step 4: Replace the profile and pillar copy with the approved concise wording**
 
 Use these exact English values in `src/pages/index.md`:
 
@@ -342,7 +342,7 @@ leadershipPillars:
 
 Remove `percent` from both language lists and add `scope: Scope` / `scope: Verantwortung` to the two `strings` maps.
 
-- [ ] **Step 5: Replace each role description and add factual scope arrays**
+- [x] **Step 5: Replace each role description and add factual scope arrays**
 
 Use these exact English summaries and scope values:
 
@@ -382,7 +382,7 @@ experience:
 
 Preserve each role's existing `title`, `company`, and `date` exactly unless correcting an obvious typo already present in the user's working copy.
 
-- [ ] **Step 6: Run content and type checks**
+- [x] **Step 6: Run content and type checks**
 
 Run:
 
@@ -393,7 +393,7 @@ pnpm exec playwright test test/e2e/resume-content.spec.ts --project=desktop
 
 Expected: Astro/TypeScript diagnostics pass and both content tests pass.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add src/types/resume.ts src/layouts/ModernResume.astro src/pages/index.md src/pages/de.md test/e2e/resume-content.spec.ts
