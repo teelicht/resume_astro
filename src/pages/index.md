@@ -128,5 +128,5 @@ strings:
   scope: Scope
 
 about: |
-  I build product teams that translate technical complexity into reliable customer experiences. At REWE International IT, I lead 30+ people and own the eCommerce product strategy, delivery, and budget.
+  I build product teams that translate technical complexity into reliable customer experiences. At REWE International IT, I lead 30+ people and own parts of the eCommerce product strategy, delivery, and IT-budget.
 ---

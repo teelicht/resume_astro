@@ -128,5 +128,5 @@ strings:
   scope: Verantwortung
 
 about: |
-  Ich baue Produktteams auf, die technische Komplexität in verlässliche Kundenerlebnisse übersetzen. Bei REWE International IT führe ich über 30 Mitarbeitende und verantworte Produktstrategie, Delivery und Budget des eCommerce-Software-Stacks.
+  Ich baue Produktteams auf, die technische Komplexität in verlässliche Kundenerlebnisse übersetzen. Bei REWE International IT führe ich über 30 Mitarbeitende und verantworte Produktstrategie, Delivery und IT-Budget für einen Teilbereich des eCommerce-Software-Stacks.
 ---
