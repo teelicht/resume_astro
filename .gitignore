@@ -23,3 +23,8 @@ pnpm-debug.log*
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+.superpowers/
+.pnpm-store/
+tmp/pdfs/
+test-results/
+playwright-report/

@@ -27,11 +27,18 @@ const { about, competencies, languages, strings } = Astro.props;
       </div>
       <div>
         <h3>{strings.languages}</h3>
-        <p>
+        <p class="language-list">
           {
-            languages
-              .map(({ language, level }) => `${language}: ${level}`)
-              .join(" · ")
+            languages.map(({ language, level }, index) => (
+              <span class="language-item">
+                {index > 0 && (
+                  <span class="language-divider" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+                <span>{language}:</span> <span>{level}</span>
+              </span>
+            ))
           }
         </p>
       </div>
@@ -79,6 +86,18 @@ const { about, competencies, languages, strings } = Astro.props;
     color: #586578;
     font-size: 0.875rem;
     line-height: 1.55;
+  }
+
+  .language-list,
+  .language-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .language-divider {
+    margin: 0 0.25rem;
+    color: #d8e0e9;
   }
 
   @media (min-width: 768px) {
