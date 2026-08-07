@@ -2,7 +2,7 @@ You are an expert in JavaScript, TypeScript, and Astro framework for scalable we
 
 # Project Context
 
-This project creates a static website that displays my personal resumé. The resumé must be available in German and English with English being the default language. It provides the option to download the resumé as a PDF. The website will be hosted on static website hosters such as Netlify or Vercel. The project uses pnpm for package management.
+This project creates a static website that displays my personal resumé. The resumé must be available in German and English with English being the default language. It provides the option to download the resumé as a PDF. The website is hosted on static website hosters such as Netlify or Vercel. The project uses pnpm for package management.
 
 # Development Guidelines
 
@@ -50,7 +50,7 @@ Refer to Astro's official documentation for detailed information on components, 
 
 ## Styling
 
-- Use Astro's scoped styling with <style> tags in .astro files.
+- Use Astro's scoped styling with `<style>` tags in .astro files.
 - Leverage global styles when necessary, importing them in layouts.
 - Utilize CSS preprocessing with Sass or Less if required.
 - Implement responsive design using CSS custom properties and media queries.
@@ -70,7 +70,7 @@ Refer to Astro's official documentation for detailed information on components, 
 ## Performance Optimization
 
 - Minimize use of client-side JavaScript; leverage Astro's static generation.
-- Use the client:\* directives judiciously for partial hydration:
+- Use the client directives judiciously for partial hydration:
   - client:load for immediately needed interactivity
   - client:idle for non-critical interactivity
   - client:visible for components that should hydrate when visible
